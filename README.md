@@ -21,6 +21,9 @@ module and verify that the embedded artifact is current without modifying it.
 
 ## Hoon desk
 
+Mortar is available from
+[tinnus-napbus/mortar](https://github.com/tinnus-napbus/mortar).
+
 The `desk` directory contains the package-specific desk files. `mortar build`
 combines them with the minimal UrWasm and thread dependencies in `mortar.yaml`
 to produce a complete desk under `dist`:
