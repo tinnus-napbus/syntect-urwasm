@@ -12,6 +12,10 @@
   |=  [language=@t source=@t]
   (highlight-with syntect-wasm language source)
 ::
+++  highlight-many
+  |=  requests=(list [language=@t source=@t])
+  (highlight-many-with syntect-wasm requests)
+::
 ++  highlight-with
   |=  [module=octs language=@t source=@t]
   ^-  result:syntect
@@ -20,6 +24,25 @@
     [module *vase^~]
   %syntect
   (highlight-form language source)
+::
+++  highlight-many-with
+  |=  [module=octs requests=(list [language=@t source=@t])]
+  ^-  (list result:syntect)
+  %-  yield-need:wasm  =<  -
+  %^  (run-once:wasm (list result:syntect) vase)
+    [module *vase^~]
+  %syntect
+  (highlight-many-form requests)
+::
+++  highlight-many-form
+  |=  requests=(list [language=@t source=@t])
+  =/  m  (script:lia-sur:wasm (list result:syntect) vase)
+  ?~  requests  (return:m ~)
+  ;<  result=result:syntect  try:m
+    (highlight-form language.i.requests source.i.requests)
+  ;<  results=(list result:syntect)  try:m
+    $(requests t.requests)
+  (return:m [result results])
 ::
 ++  highlight-form
   |=  [language=@t source=@t]

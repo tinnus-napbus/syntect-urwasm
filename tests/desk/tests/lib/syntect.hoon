@@ -13,6 +13,26 @@
     !>  `[@t flags:syntect]`['Hoon' [%.y %.n %.n]]
   !>  `[@t flags:syntect]`[syntax.p.result flags.p.result]
 ::
+++  test-highlight-many
+  =/  results=(list result:syntect)
+    %+  highlight-many:highlighter
+    :~  ['json' '{"answer":true}']
+        ['hoon' '++  greet\0a  |=  name=@t\0a  "hello"\0a']
+    ==
+  =/  json=result:syntect  (snag 0 results)
+  =/  hoon=result:syntect  (snag 1 results)
+  ?.  ?&  ?=(%& -.json)
+          ?=(%& -.hoon)
+      ==
+    %+  expect-eq
+      !>  `@t`'successful highlights'
+    !>  `@t`'highlight error'
+  %+  expect-eq
+    !>  `[[@t flags:syntect] [@t flags:syntect]]`
+      [['JSON' [%.y %.n %.n]] ['Hoon' [%.y %.n %.n]]]
+  !>  `[[@t flags:syntect] [@t flags:syntect]]`
+    [[syntax.p.json flags.p.json] [syntax.p.hoon flags.p.hoon]]
+::
 ++  test-too-short
   %+  expect-eq
     !>  `result:syntect`[%| [%too-short 24 3]]
