@@ -1,0 +1,5 @@
+[build]
+jobs = 1
+
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-cpu=mvp"]

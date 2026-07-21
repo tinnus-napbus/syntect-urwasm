@@ -1,0 +1,69 @@
+%YAML 1.2
+---
+# Converted from:
+# https://github.com/famousj/hoon-vscode/blob/master/syntaxes/hoon.tmLanguage
+name: Hoon
+file_extensions:
+  - hoon
+scope: source.hoon
+contexts:
+  main:
+    - match: '::.*$'
+      scope: comment.line.hoon
+
+    - match: '"""'
+      scope: punctuation.definition.string.begin.hoon
+      push:
+        - meta_scope: string.quoted.triple.double.hoon
+        - match: '"""'
+          scope: punctuation.definition.string.end.hoon
+          pop: true
+        - match: '\\.'
+          scope: constant.character.escape.hoon
+
+    - match: "'''"
+      scope: punctuation.definition.string.begin.hoon
+      push:
+        - meta_scope: string.quoted.triple.single.hoon
+        - match: "'''"
+          scope: punctuation.definition.string.end.hoon
+          pop: true
+        - match: '\\.'
+          scope: constant.character.escape.hoon
+
+    - match: '"'
+      scope: punctuation.definition.string.begin.hoon
+      push:
+        - meta_scope: string.quoted.double.hoon
+        - match: '"'
+          scope: punctuation.definition.string.end.hoon
+          pop: true
+        - match: '\\.'
+          scope: constant.character.escape.hoon
+
+    - match: "'"
+      scope: punctuation.definition.string.begin.hoon
+      push:
+        - meta_scope: string.quoted.single.hoon
+        - match: "'"
+          scope: punctuation.definition.string.end.hoon
+          pop: true
+        - match: '\\.'
+          scope: constant.character.escape.hoon
+
+    - match: '(\+[-+])(  )([a-z](?:[a-z0-9-]*[a-z0-9])?)'
+      captures:
+        1: keyword.control.hoon
+        3: entity.name.function.hoon
+
+    - match: '[a-z](?:[a-z0-9-]*[a-z0-9])?/'
+      scope: constant.character.hoon
+
+    - match: '%[a-z](?:[a-z0-9-]*[a-z0-9])?'
+      scope: constant.character.hoon
+
+    - match: '@[a-z](?:[a-z0-9-]*[a-z0-9])?'
+      scope: storage.type.hoon
+
+    - match: '[+\-|$%:.#^~;=?!_,&@/<>*]'
+      scope: keyword.control.hoon

@@ -1,0 +1,25 @@
+output: dist
+
+local syntect-urwasm:
+  path: ./desk
+  priority: 100
+
+github base-dev:
+  revision: 0a9a312e133891937de9c4df1ebecad5cf669c7c
+  repo: urbit/urbit
+  branch: master
+  root: pkg/base-dev
+  include:
+    - lib/strand.hoon
+    - lib/strandio.hoon
+    - lib/test.hoon
+    - lib/wasm
+    - mar/css.hoon
+    - mar/hoon.hoon
+    - mar/kelvin.hoon
+    - mar/mime.hoon
+    - mar/noun.hoon
+    - mar/wasm.hoon
+    - sur/spider.hoon
+    - sur/wasm
+  priority: 10
