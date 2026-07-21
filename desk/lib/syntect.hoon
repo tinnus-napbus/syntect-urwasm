@@ -97,6 +97,19 @@
     [%| p.apply-result]
   [%& (to-manx p.apply-result)]
 ::
+++  plain-manx
+  |=  source=@t
+  ^-  manx
+  ;pre(class (weld "syntect " (style-to-classes default-style)))
+    ;code: {(trip source)}
+  ==
+::
+++  default-style
+  ^-  style:syntect
+  :*  [[76 79 105 255] [239 241 245 255] [%.n %.n %.n]]
+      [[205 214 244 255] [30 30 46 255] [%.n %.n %.n]]
+  ==
+::
 ++  to-manx
   |=  styled=styled-source:syntect
   ^-  manx

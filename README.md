@@ -36,6 +36,8 @@ to produce a complete desk under `dist`:
 - `desk/lib/syntect/syntect.wasm` is the embedded release module.
 - `desk/lib/syntect/syntect.css` contains the shared light/dark presentation
   classes used by the manx renderer.
+- `desk/lib/syntect/syntect-light.css` and `syntect-dark.css` contain
+  single-theme variants for applications with an explicit theme selector.
 
 The Hoon tests and smoke generators live in `tests/desk`, a separate desk
 overlay which is intentionally excluded from the Mortar output. To test a
@@ -89,6 +91,10 @@ range validation.
 validation, source slicing, and rendering into a
 `<pre><code>...</code></pre>` manx node. Use `++apply` instead when the caller
 needs structured tagged strings rather than HTML.
+
+`++plain-manx` renders unhighlighted source with the fixed themes' default
+foreground, background, and font classes. It is suitable as a non-WASM
+fallback when highlighting fails.
 
 `++to-manx` is the lower-level renderer for a `styled-source` already returned
 by `++apply`; it assumes its style indexes are valid. Each element references

@@ -147,6 +147,14 @@
     !>  "<pre class=\"syntect {classes}\"><code>&lt;tag&gt;&amp;</code></pre>"
   !>  (en-xml:html (to-manx:highlighter styled))
 ::
+++  test-plain-manx
+  =/  classes=tape
+    "syntect-l-fg-4c4f69ff syntect-l-bg-eff1f5ff syntect-l-fs-0 ".
+    "syntect-d-fg-cdd6f4ff syntect-d-bg-1e1e2eff syntect-d-fs-0"
+  %+  expect-eq
+    !>  "<pre class=\"syntect {classes}\"><code>&lt;tag&gt;&amp;</code></pre>"
+  !>  (en-xml:html (plain-manx:highlighter '<tag>&'))
+::
 ++  blank-style
   ^-  style:syntect
   =/  presentation=presentation:syntect
